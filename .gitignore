@@ -1,0 +1,21 @@
+# Hugo build artifacts
+/public/
+/resources/_gen/
+.hugo_build.lock
+
+# Hugo generated
+/.hugo_cache/
+
+# OS / editor
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Local-only env files
+.env
+.env.local
+.token
+.tokens
+*.pem

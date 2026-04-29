@@ -1,0 +1,79 @@
+baseURL = "https://fralomb.github.io/weekly-tech-digest/"
+languageCode = "en-us"
+title = "Weekly Tech Digest"
+
+# PaperMod is consumed as a Hugo Module — no theme = "PaperMod" line, and no
+# git submodule. The import is declared under [module] below and resolved
+# from go.mod at build time.
+
+# baseURL is overwritten in the GitHub Actions workflow at build time using
+# the actual Pages URL — the value above is a placeholder for local builds.
+
+[module]
+  [[module.imports]]
+    path = "github.com/adityatelange/hugo-PaperMod"
+
+enableRobotsTXT = true
+buildDrafts = false
+buildFuture = false
+buildExpired = false
+pagination.pagerSize = 10
+
+[minify]
+  disableXML = true
+  minifyOutput = true
+
+[params]
+  env = "production"
+  title = "Weekly Tech Digest"
+  description = "Curated weekly digest covering Kubernetes & CNCF, AWS, AI, and Solution Architecture."
+  author = "Francesco"
+  defaultTheme = "dark"
+  disableThemeToggle = false
+  ShowReadingTime = true
+  ShowShareButtons = false
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = true
+  ShowWordCount = true
+  ShowToc = true
+  TocOpen = false
+  comments = false
+
+  [params.homeInfoParams]
+    Title = "Weekly Tech Digest"
+    Content = "Hand-curated, source-verified updates from the Cloud, Kubernetes, AI and Solution Architecture worlds — delivered every Monday morning."
+
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/fralomb/weekly-tech-digest"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[markup.highlight]
+  noClasses = false
+  codeFences = true
+  guessSyntax = true
+  lineNos = false
+  style = "monokai"
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[menu]
+  [[menu.main]]
+    identifier = "posts"
+    name = "Posts"
+    url = "/posts/"
+    weight = 10
+  [[menu.main]]
+    identifier = "tags"
+    name = "Tags"
+    url = "/tags/"
+    weight = 20
+  [[menu.main]]
+    identifier = "archive"
+    name = "Archive"
+    url = "/archives/"
+    weight = 30
