@@ -46,6 +46,10 @@ jobs:
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
+        with:
+          # Self-enable Pages on the repo if it isn't already.
+          # Avoids the "Get Pages site failed" 404 on a fresh repo.
+          enablement: true
 
       - name: Resolve Hugo Modules (downloads PaperMod)
         run: hugo mod get -u
